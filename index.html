@@ -2,17 +2,391 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>vibes</title>
+  <title>juan pablo — vibes</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+  /* ========================= */
+  /* RESET */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* ========================= */
+  /* BASE */
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #ff7a7a, #ffd36a);
+    color: #fff;
+  }
+
+  /* ========================= */
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ========================= */
+  /* HERO */
+  .hero { animation: fadeUp 1s ease-out; }
+  h1 { font-size: 3rem; letter-spacing: 2px; }
+  p { margin: 12px 0 30px; letter-spacing: 1px; opacity: 0.85; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========================= */
+  /* MUSIC PLAYER */
+  .music-player {
+    position: relative;
+    cursor: pointer;
+    display: inline-block;
+    user-select: none;
+  }
+
+  .scale-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    transition: transform 0.35s ease;
+    transform-origin: center center;
+  }
+
+  .music-player:hover .scale-wrapper {
+    transform: scale(1.1);
+  }
+
+  /* DISC */
+  .disc-wrapper {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 220px;
+    height: 220px;
+    transition: transform 0.35s ease;
+  }
+
+  .disc {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: url("vinyl.png") center/cover no-repeat;
+    transform: rotate(0deg);
+  }
+
+  /* Hover pop-out translation */
+  .music-player:hover .disc-wrapper {
+    transform: translateX(140px);
+  }
+
+  /* ========================= */
+  /* COVER */
+  .cover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px; /* less rounded */
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    z-index: 2;
+    transition: transform 0.35s ease;
+  }
+
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ========================= */
+  /* PLAY / PAUSE BUTTON */
+  .play-btn {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0,0,0,0.4);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .music-player:hover .play-btn { opacity: 1; }
+
+  .play-btn img {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* ========================= */
+  /* PROGRESS BAR + TIME */
+  .progress-bar, .time {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .progress-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    height: 6px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 999px;
+    overflow: hidden;
+    z-index: 3;
+    cursor: pointer;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: white;
+    transition: width 0.1s linear;
+  }
+
+  .time {
+    position: absolute;
+    bottom: 26px;
+    left: 14px;
+    font-size: 0.75rem;
+    opacity: 0;
+    z-index: 3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ========================= */
+  /* SECTIONS STYLING */
+  .about { background: rgba(255,255,255,0.05); }
+  .links { background: rgba(0,0,0,0.3); }
+
+  .social-links a {
+    display: inline-block;
+    margin: 0 15px;
+    padding: 10px 22px;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  .social-links a:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.05);
+  }
+
+  </style>
 </head>
 <body>
 
-  <div class="container">
-    <h1>juan pablo</h1>
-    <p>art • music • vibes</p>
+<section class="hero">
+  <h1>juan pablo</h1>
+  <p>art • music • vibes</p>
 
-   <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2240048399&color=%23ff5500&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/djnoobiwuvu" title="DJ Noob" target="_blank" style="color: #cccccc; text-decoration: none;">DJ Noob</a> · <a href="https://soundcloud.com/djnoobiwuvu/newyearnewme" title="New Year New Me (Prod. DJ Noob)" target="_blank" style="color: #cccccc; text-decoration: none;">New Year New Me (Prod. DJ Noob)</a></div>
+  <div class="music-player" id="player">
+    <div class="scale-wrapper">
+
+      <!-- Disc wrapper for translation -->
+      <div class="disc-wrapper">
+        <div class="disc"></div>
+      </div>
+
+      <div class="cover" id="cover">
+        <img src="art.png" alt="Album Cover">
+
+        <div class="track-title">Bubblegum</div>
+
+        <div class="play-btn">
+          <img id="playIcon" src="play.png" alt="Play">
+        </div>
+      </div>
+
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="time" id="timeLabel">0:00 / 0:00</div>
+
+      <audio id="audio" preload="metadata">
+        <source src="song.mp3" type="audio/mpeg">
+      </audio>
+
+    </div>
   </div>
-  
+</section>
+
+<section class="about">
+  <h2>About</h2>
+  <p>Custom music player portfolio concept.</p>
+</section>
+
+<section class="links">
+  <h2>Connect</h2>
+  <div class="social-links">
+    <a href="https://soundcloud.com/djnoobiwuvu" target="_blank">SoundCloud</a>
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+  </div>
+</section>
+
+<script>
+const audio = document.getElementById("audio");
+const player = document.getElementById("player");
+const cover = document.getElementById("cover");
+const playIcon = document.getElementById("playIcon");
+const progressBar = document.getElementById("progressBar");
+const progressFill = document.getElementById("progressFill");
+const timeLabel = document.getElementById("timeLabel");
+const disc = player.querySelector(".disc");
+const discWrapper = player.querySelector(".disc-wrapper");
+
+let playing = false;
+let scrubbing = false;
+let rotation = 0;
+let lastTimestamp = null;
+let spinFrame;
+
+// FORMAT TIME
+function formatTime(sec) {
+  if (isNaN(sec)) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s.toString().padStart(2,"0")}`;
+}
+
+// LOAD METADATA
+audio.addEventListener("loadedmetadata", () => {
+  timeLabel.textContent = `0:00 / ${formatTime(audio.duration)}`;
+});
+
+// PLAY/PAUSE
+cover.addEventListener("click", async () => {
+  if (!playing) {
+    try {
+      await audio.play();
+      playing = true;
+      playIcon.src = "pause.png";
+      player.classList.add("has-started");
+      startSpinning();
+    } catch(e) {
+      console.log("Playback blocked:", e);
+    }
+  } else {
+    audio.pause();
+    playing = false;
+    playIcon.src = "play.png";
+    stopSpinning();
+  }
+});
+
+// PROGRESS BAR UPDATE
+audio.addEventListener("timeupdate", () => {
+  const percent = (audio.currentTime / audio.duration) * 100;
+  progressFill.style.width = percent + "%";
+  timeLabel.textContent =
+    `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+});
+
+// SCRUBBING
+function scrub(e) {
+  const rect = progressBar.getBoundingClientRect();
+  const x = Math.min(Math.max(e.clientX - rect.left, 0), rect.width);
+  audio.currentTime = (x / rect.width) * audio.duration;
+}
+
+progressBar.addEventListener("mousedown", e => {
+  scrubbing = true;
+  audio.muted = true;
+  cancelAnimationFrame(spinFrame);
+  scrub(e);
+});
+
+window.addEventListener("mousemove", e => {
+  if (scrubbing) scrub(e);
+});
+
+window.addEventListener("mouseup", () => {
+  if (scrubbing) {
+    scrubbing = false;
+    audio.muted = false;
+    if (playing) startSpinning();
+  }
+});
+
+// SPINNING LOGIC
+function startSpinning() {
+  lastTimestamp = null;
+  function spin(timestamp) {
+    if (!lastTimestamp) lastTimestamp = timestamp;
+    const delta = timestamp - lastTimestamp;
+    lastTimestamp = timestamp;
+    rotation += delta * 0.1; // rotation speed
+    rotation %= 360;
+    disc.style.transform = `rotate(${rotation}deg)`;
+    spinFrame = requestAnimationFrame(spin);
+  }
+  spinFrame = requestAnimationFrame(spin);
+}
+
+function stopSpinning() {
+  cancelAnimationFrame(spinFrame);
+  disc.style.transform = `rotate(${rotation}deg)`;
+}
+
+// MOUSE LEAVE / HOVER RESET
+player.addEventListener("mouseleave", () => {
+  if (!playing) {
+    // stop audio and reset time
+    audio.pause();
+    audio.currentTime = 0;
+
+    // reset progress bar
+    progressFill.style.width = "0%";
+
+    // reset time text
+    timeLabel.textContent = "0:00 / 0:00";
+
+    // reset disc
+    rotation = 0;
+    disc.style.transform = "rotate(0deg)";
+    discWrapper.style.transform = "translateX(0px)";
+  }
+});
+
+player.addEventListener("mouseenter", () => {
+  if (!playing) {
+    discWrapper.style.transform = `translateX(130px)`;
+  }
+});
+
+audio.addEventListener("ended", () => {
+  // Stop playback state
+  playing = false;
+  audio.currentTime = 0;
+
+  // Reset UI
+  playIcon.src = "play.png";
+  progressFill.style.width = "0%";
+  timeLabel.textContent = `0:00 / ${formatTime(audio.duration)}`;
+
+  // Stop and reset disc
+  cancelAnimationFrame(spinFrame);
+  rotation = 0;
+  disc.style.transform = "rotate(0deg)";
+});
+
+</script>
+
 </body>
 </html>
